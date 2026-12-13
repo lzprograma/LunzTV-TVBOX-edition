@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.padding
@@ -27,7 +28,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import app.opentv.R
 import app.opentv.core.LicenseManager
@@ -69,16 +69,17 @@ fun LicenseGate(content: @Composable () -> Unit) {
         OutlinedTextField(
             value = code,
             onValueChange = { next ->
-                if (next.length <= 4 && next.all(Char::isDigit)) {
+                if (next.length <= 4096) {
                     code = next
                     invalid = false
                 }
             },
             label = { Text(stringResource(R.string.license_code_label)) },
-            singleLine = true,
-            visualTransformation = PasswordVisualTransformation(),
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
-            modifier = Modifier.widthIn(max = 360.dp),
+            singleLine = false,
+            minLines = 2,
+            maxLines = 4,
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Ascii),
+            modifier = Modifier.widthIn(max = 560.dp).fillMaxWidth(),
         )
         Spacer(Modifier.height(16.dp))
         Button(
@@ -86,7 +87,7 @@ fun LicenseGate(content: @Composable () -> Unit) {
                 if (LicenseManager.activate(context, code)) activated = true
                 else invalid = true
             },
-            enabled = code.length == 4,
+            enabled = code.isNotBlank(),
         ) {
             Text(stringResource(R.string.license_activate))
         }

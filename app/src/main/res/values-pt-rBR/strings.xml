@@ -924,26 +924,34 @@
 
     <!-- Ativação do LunzTV -->
     <string name="license_title" translatable="false">Ativar o LunzTV</string>
-    <string name="license_subtitle" translatable="false">Digite o código de licença de quatro dígitos para desbloquear o aplicativo neste dispositivo.</string>
-    <string name="license_code_label" translatable="false">Código de licença de 4 dígitos</string>
+    <string name="license_subtitle" translatable="false">Cole o token de licença assinado pelo utilitário oficial do Termux para ativar este dispositivo.</string>
+    <string name="license_code_label" translatable="false">Código de ativação</string>
     <string name="license_activate" translatable="false">Ativar</string>
-    <string name="license_wrong_code" translatable="false">Código inválido. Confira os quatro dígitos e tente novamente.</string>
-    <string name="license_support_note" translatable="false">Entre em contato com o administrador do aplicativo para obter seu código.</string>
+    <string name="license_wrong_code" translatable="false">Licença inválida ou expirada. Confira se foi gerada com a chave emissora correspondente ao LunzTV.</string>
+    <string name="license_support_note" translatable="false">Cole o token completo fornecido pelo administrador do LunzTV.</string>
 
     <!-- Playlists públicas recomendadas -->
-    <string name="recommended_playlists_title" translatable="false">Listas públicas recomendadas</string>
-    <string name="recommended_playlists_desc" translatable="false">Escolha uma lista para adicioná-la como fonte M3U. As transmissões são reunidas pela comunidade; disponibilidade e direitos de distribuição dependem de cada emissora.</string>
-    <string name="recommended_playlist_add" translatable="false">Adicionar</string>
-    <string name="recommended_playlist_added" translatable="false">Adicionada</string>
-    <string name="recommended_list_brazil" translatable="false">Brasil — canais nacionais</string>
-    <string name="recommended_list_brazil_desc" translatable="false">Canais públicos e regionais catalogados para o Brasil.</string>
-    <string name="recommended_list_portuguese" translatable="false">Português — todos os países</string>
-    <string name="recommended_list_portuguese_desc" translatable="false">Canais classificados como transmitidos em português no mundo todo.</string>
-    <string name="recommended_list_rj" translatable="false">Rio de Janeiro</string>
-    <string name="recommended_list_rj_desc" translatable="false">Canais regionais catalogados para o estado do Rio de Janeiro.</string>
-    <string name="recommended_list_sp" translatable="false">São Paulo</string>
-    <string name="recommended_list_sp_desc" translatable="false">Canais regionais catalogados para o estado de São Paulo.</string>
-    <string name="recommended_list_mg" translatable="false">Minas Gerais</string>
-    <string name="recommended_list_mg_desc" translatable="false">Canais regionais catalogados para o estado de Minas Gerais.</string>
     
+    <string name="addons_official_title" translatable="false">Catálogo oficial do Stremio</string>
+    <string name="addons_official_note" translatable="false">O catálogo oficial foi verificado em busca de TV ao vivo em português do Brasil. Não foi encontrado um add-on oficial dedicado a canais brasileiros ao vivo com reprodução direta garantida. Confira os recursos e a procedência de cada complemento antes de instalar.</string>
+    <string name="addons_official_catalog" translatable="false">Abrir catálogo oficial do Stremio</string>
+    <string name="addons_playback_limit" translatable="false">Atualmente, o LunzTV reproduz URLs diretas de vídeo retornadas por add-ons para filmes e séries. Catálogos, metadados de canais, complementos apenas de legendas e resultados somente por torrent não são transmissões reproduzíveis aqui.</string>
+    <string name="official_services_title" translatable="false">Emissoras e serviços oficiais do Brasil</string>
+    <string name="official_services_note" translatable="false">Estes atalhos abrem o site da própria emissora ou serviço. Reprodução, cadastro, disponibilidade regional e direitos do conteúdo são controlados por cada provedor; os links não são importados como streams IPTV privados.</string>
+    <string name="official_source_sbt_name" translatable="false">SBT — Ao Vivo</string>
+    <string name="official_source_sbt_desc" translatable="false">Página oficial de transmissão ao vivo do SBT.</string>
+    <string name="official_source_cultura_name" translatable="false">TV Cultura — Ao Vivo</string>
+    <string name="official_source_cultura_desc" translatable="false">Programação ao vivo oficial da TV Cultura.</string>
+    <string name="official_source_tvbrasil_name" translatable="false">TV Brasil — WebTV</string>
+    <string name="official_source_tvbrasil_desc" translatable="false">Transmissão web oficial; parte da programação é limitada por direitos de exibição.</string>
+    <string name="official_source_pluto_name" translatable="false">Pluto TV</string>
+    <string name="official_source_pluto_desc" translatable="false">Serviço gratuito com anúncios, TV ao vivo e sob demanda; catálogo varia por região.</string>
+    <string name="addons_open_site" translatable="false">Abrir site</string>
+    <string name="home_promo_title" translatable="false">Prepare-se para Vingadores: Doomsday</string>
+    <string name="home_promo_subtitle" translatable="false">Nos cinemas em 18 de dezembro de 2026. A disponibilidade no LunzTV depende dos catálogos e dos direitos dos provedores licenciados.</string>
+    <string name="channels_filter_empty_title" translatable="false">Nenhum canal nesta seleção</string>
+    <string name="channels_filter_empty_body" translatable="false">Há canais salvos, mas o filtro de provedor ou categoria atual não tem resultados visíveis. Volte para todos os canais para consultar o catálogo completo.</string>
+    <string name="channels_filter_show_all" translatable="false">Mostrar todos os canais</string>
+    <string name="official_source_band_name" translatable="false">Band — Ao Vivo</string>
+    <string name="official_source_band_desc" translatable="false">Página oficial ao vivo da emissora; canais e programação disponíveis variam por região.</string>
 </resources>

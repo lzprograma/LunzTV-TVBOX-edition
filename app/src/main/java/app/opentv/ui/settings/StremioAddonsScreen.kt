@@ -7,6 +7,9 @@ package app.opentv.ui.settings
 
 import app.opentv.ui.ScreenHeader
 import android.app.Application
+import android.content.Context
+import android.content.Intent
+import android.net.Uri
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -17,8 +20,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CircularProgressIndicator
@@ -36,6 +39,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -89,19 +93,18 @@ class StremioAddonsViewModel(app: Application) : AndroidViewModel(app) {
 }
 
 /**
- * Manage Stremio add-ons: paste a manifest URL, it's validated against the live add-on and stored
- * on-device. OpenTV bundles none and points at none — the user brings their own. A short note makes
- * the debrid model explicit: the key lives in the add-on's own personalised URL, not in OpenTV.
+ * Add-on management plus verified links to official Brazilian streaming services.
+ * Community add-ons remain manual: the app only plays direct stream URLs for VOD and does not
+ * claim that catalogue, subtitle-only or torrent-only add-ons are live TV providers.
  */
 @Composable
 fun StremioAddonsScreen(onBack: () -> Unit) {
     val viewModel: StremioAddonsViewModel = viewModel()
     val addons by viewModel.addons.collectAsState()
     val status by viewModel.status.collectAsState()
+    val context = LocalContext.current
     var input by remember { mutableStateOf("") }
 
-    // Clear the field once an add-on validates and is stored — done as an effect, not during
-    // composition, so it's a single clean side effect rather than a write mid-layout.
     LaunchedEffect(status) {
         if (status is StremioAddonsViewModel.Status.Added) input = ""
     }
@@ -109,6 +112,7 @@ fun StremioAddonsScreen(onBack: () -> Unit) {
     Column(
         Modifier
             .fillMaxSize()
+            .verticalScroll(rememberScrollState())
             .padding(horizontal = 32.dp, vertical = 24.dp),
     ) {
         ScreenHeader(stringResource(R.string.settings_addons_title)) {
@@ -123,8 +127,65 @@ fun StremioAddonsScreen(onBack: () -> Unit) {
             modifier = Modifier.widthIn(max = 760.dp),
         )
 
-        Spacer(Modifier.height(16.dp))
+        Spacer(Modifier.height(18.dp))
+        Text(stringResource(R.string.addons_official_title), style = MaterialTheme.typography.titleLarge)
+        Spacer(Modifier.height(6.dp))
+        Text(
+            stringResource(R.string.addons_official_note),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.widthIn(max = 760.dp),
+        )
+        Spacer(Modifier.height(8.dp))
+        Text(
+            stringResource(R.string.addons_playback_limit),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.widthIn(max = 760.dp),
+        )
+        OutlinedButton(onClick = { openExternal(context, "https://addons.stremio.com/") }) {
+            Text(stringResource(R.string.addons_official_catalog))
+        }
 
+        Spacer(Modifier.height(18.dp))
+        Text(stringResource(R.string.official_services_title), style = MaterialTheme.typography.titleLarge)
+        Spacer(Modifier.height(6.dp))
+        Text(
+            stringResource(R.string.official_services_note),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.widthIn(max = 760.dp),
+        )
+        Spacer(Modifier.height(8.dp))
+        OfficialServiceRow(
+            stringResource(R.string.official_source_sbt_name),
+            stringResource(R.string.official_source_sbt_desc),
+            "https://sbt.com.br/ao-vivo",
+        )
+        OfficialServiceRow(
+            stringResource(R.string.official_source_cultura_name),
+            stringResource(R.string.official_source_cultura_desc),
+            "https://cultura.uol.com.br/aovivo/",
+        )
+        OfficialServiceRow(
+            stringResource(R.string.official_source_tvbrasil_name),
+            stringResource(R.string.official_source_tvbrasil_desc),
+            "https://tvbrasil.ebc.com.br/webtv/",
+        )
+        OfficialServiceRow(
+            stringResource(R.string.official_source_pluto_name),
+            stringResource(R.string.official_source_pluto_desc),
+            "https://pluto.tv/",
+        )
+        OfficialServiceRow(
+            stringResource(R.string.official_source_band_name),
+            stringResource(R.string.official_source_band_desc),
+            "https://www.band.com.br/ao-vivo",
+        )
+
+        Spacer(Modifier.height(20.dp))
+        Text(stringResource(R.string.addons_url_label), style = MaterialTheme.typography.titleMedium)
+        Spacer(Modifier.height(8.dp))
         RemoteTextField(
             value = input,
             onValueChange = {
@@ -137,12 +198,9 @@ fun StremioAddonsScreen(onBack: () -> Unit) {
         )
 
         Spacer(Modifier.height(10.dp))
-
         Row(verticalAlignment = Alignment.CenterVertically) {
             Button(
-                onClick = {
-                    viewModel.add(input)
-                },
+                onClick = { viewModel.add(input) },
                 enabled = input.isNotBlank() && status !is StremioAddonsViewModel.Status.Checking,
             ) { Text(stringResource(R.string.addons_add)) }
             Spacer(Modifier.width(14.dp))
@@ -169,7 +227,6 @@ fun StremioAddonsScreen(onBack: () -> Unit) {
         }
 
         Spacer(Modifier.height(20.dp))
-
         if (addons.isEmpty()) {
             Text(
                 stringResource(R.string.addons_empty),
@@ -177,15 +234,44 @@ fun StremioAddonsScreen(onBack: () -> Unit) {
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         } else {
-            LazyColumn(
+            Column(
                 verticalArrangement = Arrangement.spacedBy(10.dp),
                 modifier = Modifier.widthIn(max = 760.dp),
             ) {
-                items(addons, key = { it.manifestUrl }) { addon ->
+                addons.forEach { addon ->
                     AddonRow(addon = addon, onRemove = { viewModel.remove(addon) })
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun OfficialServiceRow(name: String, description: String, url: String) {
+    val context = LocalContext.current
+    Card {
+        Row(
+            Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(Modifier.weight(1f)) {
+                Text(name, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                Text(
+                    description,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            TextButton(onClick = { openExternal(context, url) }) {
+                Text(stringResource(R.string.addons_open_site))
+            }
+        }
+    }
+}
+
+private fun openExternal(context: Context, url: String) {
+    runCatching {
+        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
     }
 }
 
