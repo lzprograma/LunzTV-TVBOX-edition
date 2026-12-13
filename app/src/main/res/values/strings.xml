@@ -325,10 +325,10 @@
     <string name="settings_channel_layout_title">Channel layout</string>
     <string name="settings_channel_layout_grid">Guide grid (with timeline)</string>
     <string name="settings_channel_layout_list">Simple list</string>
-    <string name="settings_preview_channel_title">Guide preview channel</string>
-    <string name="settings_preview_channel_current">Keep playing the current channel</string>
-    <string name="settings_preview_channel_highlighted">Follow the highlighted channel</string>
-    <string name="settings_preview_channel_note">Choose whether browsing leaves the channel you were watching in the preview pane or retunes the preview as you move through the guide.</string>
+    <string name="settings_preview_channel_title" translatable="false">Guide preview channel</string>
+    <string name="settings_preview_channel_current" translatable="false">Keep playing the current channel</string>
+    <string name="settings_preview_channel_highlighted" translatable="false">Follow the highlighted channel</string>
+    <string name="settings_preview_channel_note" translatable="false">Choose whether browsing leaves the channel you were watching in the preview pane or retunes the preview as you move through the guide.</string>
     <string name="settings_live_preview_title">Live preview in the guide</string>
     <string name="settings_live_preview_subtitle">Play live TV in the preview pane. Turn this off if the guide stutters on an older box.</string>
     <string name="settings_preview_sound_title">Preview sound</string>
@@ -921,27 +921,27 @@
     <string name="diag_privacy">Everything here is measured and kept on this device only. Nothing is uploaded.</string>
 
     <!-- LunzTV activation -->
-    <string name="license_title">Activate LunzTV</string>
-    <string name="license_subtitle">Enter the four-digit license code to unlock the app on this device.</string>
-    <string name="license_code_label">Four-digit license code</string>
-    <string name="license_activate">Activate</string>
-    <string name="license_wrong_code">Invalid code. Check the four digits and try again.</string>
-    <string name="license_support_note">Contact the app administrator to obtain your code.</string>
+    <string name="license_title" translatable="false">Activate LunzTV</string>
+    <string name="license_subtitle" translatable="false">Enter the four-digit license code to unlock the app on this device.</string>
+    <string name="license_code_label" translatable="false">Four-digit license code</string>
+    <string name="license_activate" translatable="false">Activate</string>
+    <string name="license_wrong_code" translatable="false">Invalid code. Check the four digits and try again.</string>
+    <string name="license_support_note" translatable="false">Contact the app administrator to obtain your code.</string>
 
     <!-- Recommended public IPTV playlists -->
-    <string name="recommended_playlists_title">Recommended public playlists</string>
-    <string name="recommended_playlists_desc">Choose a list to add it as an M3U source. Streams are community-curated; availability and distribution rights depend on each broadcaster.</string>
-    <string name="recommended_playlist_add">Add</string>
-    <string name="recommended_playlist_added">Added</string>
-    <string name="recommended_list_brazil">Brazil — national channels</string>
-    <string name="recommended_list_brazil_desc">Public and regional channels listed for Brazil.</string>
-    <string name="recommended_list_portuguese">Portuguese — all regions</string>
-    <string name="recommended_list_portuguese_desc">Channels classified as Portuguese-language worldwide.</string>
-    <string name="recommended_list_rj">Rio de Janeiro</string>
-    <string name="recommended_list_rj_desc">Regional channels listed for the state of Rio de Janeiro.</string>
-    <string name="recommended_list_sp">São Paulo</string>
-    <string name="recommended_list_sp_desc">Regional channels listed for the state of São Paulo.</string>
-    <string name="recommended_list_mg">Minas Gerais</string>
-    <string name="recommended_list_mg_desc">Regional channels listed for the state of Minas Gerais.</string>
+    <string name="recommended_playlists_title" translatable="false">Recommended public playlists</string>
+    <string name="recommended_playlists_desc" translatable="false">Choose a list to add it as an M3U source. Streams are community-curated; availability and distribution rights depend on each broadcaster.</string>
+    <string name="recommended_playlist_add" translatable="false">Add</string>
+    <string name="recommended_playlist_added" translatable="false">Added</string>
+    <string name="recommended_list_brazil" translatable="false">Brazil — national channels</string>
+    <string name="recommended_list_brazil_desc" translatable="false">Public and regional channels listed for Brazil.</string>
+    <string name="recommended_list_portuguese" translatable="false">Portuguese — all regions</string>
+    <string name="recommended_list_portuguese_desc" translatable="false">Channels classified as Portuguese-language worldwide.</string>
+    <string name="recommended_list_rj" translatable="false">Rio de Janeiro</string>
+    <string name="recommended_list_rj_desc" translatable="false">Regional channels listed for the state of Rio de Janeiro.</string>
+    <string name="recommended_list_sp" translatable="false">São Paulo</string>
+    <string name="recommended_list_sp_desc" translatable="false">Regional channels listed for the state of São Paulo.</string>
+    <string name="recommended_list_mg" translatable="false">Minas Gerais</string>
+    <string name="recommended_list_mg_desc" translatable="false">Regional channels listed for the state of Minas Gerais.</string>
     
 </resources>
