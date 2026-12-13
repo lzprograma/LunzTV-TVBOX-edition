@@ -922,11 +922,11 @@
 
     <!-- LunzTV activation -->
     <string name="license_title" translatable="false">Activate LunzTV</string>
-    <string name="license_subtitle" translatable="false">Enter the four-digit license code to unlock the app on this device.</string>
-    <string name="license_code_label" translatable="false">Four-digit license code</string>
+    <string name="license_subtitle" translatable="false">Cole a sua licença para usar este app</string>
+    <string name="license_code_label" translatable="false">Licença de 6 dígitos</string>
     <string name="license_activate" translatable="false">Activate</string>
-    <string name="license_wrong_code" translatable="false">Invalid code. Check the four digits and try again.</string>
-    <string name="license_support_note" translatable="false">Contact the app administrator to obtain your code.</string>
+    <string name="license_wrong_code" translatable="false">Código inválido ou não incluído nesta versão do aplicativo.</string>
+    <string name="license_support_note" translatable="false">A ativação libera o aplicativo por um mês neste dispositivo.</string>
 
     <!-- Recommended public IPTV playlists -->
     <string name="recommended_playlists_title" translatable="false">Recommended public playlists</string>
