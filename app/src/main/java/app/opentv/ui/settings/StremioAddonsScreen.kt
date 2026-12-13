@@ -177,6 +177,11 @@ fun StremioAddonsScreen(onBack: () -> Unit) {
             stringResource(R.string.official_source_pluto_desc),
             "https://pluto.tv/",
         )
+        OfficialServiceRow(
+            stringResource(R.string.official_source_band_name),
+            stringResource(R.string.official_source_band_desc),
+            "https://www.band.com.br/ao-vivo",
+        )
 
         Spacer(Modifier.height(20.dp))
         Text(stringResource(R.string.addons_url_label), style = MaterialTheme.typography.titleMedium)
