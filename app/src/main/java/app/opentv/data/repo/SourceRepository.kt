@@ -98,7 +98,7 @@ class SourceRepository(
             .callTimeout(30, TimeUnit.SECONDS)
             .build()
 
-        probeClient.newCall(request).execute().use { response ->
+        return probeClient.newCall(request).execute().use { response ->
             if (!response.isSuccessful) error("Playlist download failed (HTTP ${response.code}).")
             val body = response.body ?: error("The server returned an empty response.")
             val contentType = body.contentType()?.toString().orEmpty()
