@@ -16,7 +16,7 @@ class LicenseManagerTest {
     @Test
     fun `valid permanent token is accepted`() {
         val license = LicenseManager.verifyToken(
-            "lunz-eyJleHBpcmVzIjowLCJpZCI6InRlc3QtcGVybWFuZW50LTAwMSIsInR5cGUiOiJQRVJNQU5FTlQiLCJ2ZXJzaW9uIjoxfQ.MEQCIGBq9Ij4pT3I9FFfWPLg6nNLE2cjpSToRkoh5hBp1zL_AiAmAl9nxLD_R5asRKfNuX_vujuh_ajw6mzarx9911W-9g",
+            "lunz-eyJleHBpcmVzIjowLCJpZCI6InRlc3QtcGVybWFuZW50LTAwMSIsInR5cGUiOiJQRVJNQU5FTlQiLCJ2ZXJzaW9uIjoxfQ.MEUCIFA8Vor_8I7nmgR2PcUL1xbbWgU093fzJDRjrDGzZ3MsAiEArvJqtdstbTdX_gk5DRAQ54PqfTb8zjSjNThfVSttCE8",
             testTime,
         )
         assertThat(license?.id).isEqualTo("test-permanent-001")
@@ -26,7 +26,7 @@ class LicenseManagerTest {
     @Test
     fun `valid monthly token is accepted before expiry`() {
         val license = LicenseManager.verifyToken(
-            "lunz-eyJleHBpcmVzIjoxNzk5NzEyMDAwMDAwLCJpZCI6InRlc3QtbW9udGhseS0wMDEiLCJ0eXBlIjoiTU9OVEhMWSIsInZlcnNpb24iOjF9.MEUCIQC-h6WBuN5EuJgpfov6hMlg627J2RRp0CsSJywnqNXwlAIgRDgnWCxMlmrV4KYJtmVnezDGod0eDRLLjXR3M_NXu3U",
+            "lunz-eyJleHBpcmVzIjoxNzk5NzEyMDAwMDAwLCJpZCI6InRlc3QtbW9udGhseS0wMDEiLCJ0eXBlIjoiTU9OVEhMWSIsInZlcnNpb24iOjF9.MEQCIDakC91rlb1jKj_sQmZaEtZXp6lTIY9zoWImghFJG0F7AiA62i_QWaEBBFO4I9Ou05LK5B-qCPIbVo6_1u5hmT_AJA",
             testTime,
         )
         assertThat(license?.type).isEqualTo("MONTHLY")
@@ -35,7 +35,7 @@ class LicenseManagerTest {
     @Test
     fun `expired monthly token is rejected`() {
         val license = LicenseManager.verifyToken(
-            "lunz-eyJleHBpcmVzIjoxNzk3MTE5OTk5MDAwLCJpZCI6InRlc3QtbW9udGhseS1leHBpcmVkIiwidHlwZSI6Ik1PTlRITFkiLCJ2ZXJzaW9uIjoxfQ.MEUCIQC4zzfC5j9NQN7muXh7s_D0k5TuxqY2APwm7n_Xv77xegIgc4wQY4fR4iICL0BGHmDfodcYPGvrUHdcaavTIEY2d58",
+            "lunz-eyJleHBpcmVzIjoxNzk3MTE5OTk5MDAwLCJpZCI6InRlc3QtbW9udGhseS1leHBpcmVkIiwidHlwZSI6Ik1PTlRITFkiLCJ2ZXJzaW9uIjoxfQ.MEYCIQCPRtnJKjp5fHcHanrDDV9LgcvAEm1gfAIMbXvpMSI8OQIhAL4h4IVgEILET7YbMH60xJgwfepZU5Oq_PBL3x6k7d2o",
             testTime,
         )
         assertThat(license).isNull()
