@@ -917,33 +917,33 @@
     <string name="diag_privacy">Todas as medições e informações são armazenadas exclusivamente neste dispositivo. Nenhum dado é enviado para servidores externos.</string>
 
     <!-- Prévia do guia -->
-    <string name="settings_preview_channel_title">Canal exibido na prévia do guia</string>
-    <string name="settings_preview_channel_current">Continuar reproduzindo o canal atual</string>
-    <string name="settings_preview_channel_highlighted">Acompanhar o canal em destaque</string>
-    <string name="settings_preview_channel_note">Escolha se a navegação mantém na prévia o canal que você estava assistindo ou muda a prévia conforme você percorre o guia.</string>
+    <string name="settings_preview_channel_title" translatable="false">Canal exibido na prévia do guia</string>
+    <string name="settings_preview_channel_current" translatable="false">Continuar reproduzindo o canal atual</string>
+    <string name="settings_preview_channel_highlighted" translatable="false">Acompanhar o canal em destaque</string>
+    <string name="settings_preview_channel_note" translatable="false">Escolha se a navegação mantém na prévia o canal que você estava assistindo ou muda a prévia conforme você percorre o guia.</string>
 
     <!-- Ativação do LunzTV -->
-    <string name="license_title">Ativar o LunzTV</string>
-    <string name="license_subtitle">Digite o código de licença de quatro dígitos para desbloquear o aplicativo neste dispositivo.</string>
-    <string name="license_code_label">Código de licença de 4 dígitos</string>
-    <string name="license_activate">Ativar</string>
-    <string name="license_wrong_code">Código inválido. Confira os quatro dígitos e tente novamente.</string>
-    <string name="license_support_note">Entre em contato com o administrador do aplicativo para obter seu código.</string>
+    <string name="license_title" translatable="false">Ativar o LunzTV</string>
+    <string name="license_subtitle" translatable="false">Digite o código de licença de quatro dígitos para desbloquear o aplicativo neste dispositivo.</string>
+    <string name="license_code_label" translatable="false">Código de licença de 4 dígitos</string>
+    <string name="license_activate" translatable="false">Ativar</string>
+    <string name="license_wrong_code" translatable="false">Código inválido. Confira os quatro dígitos e tente novamente.</string>
+    <string name="license_support_note" translatable="false">Entre em contato com o administrador do aplicativo para obter seu código.</string>
 
     <!-- Playlists públicas recomendadas -->
-    <string name="recommended_playlists_title">Listas públicas recomendadas</string>
-    <string name="recommended_playlists_desc">Escolha uma lista para adicioná-la como fonte M3U. As transmissões são reunidas pela comunidade; disponibilidade e direitos de distribuição dependem de cada emissora.</string>
-    <string name="recommended_playlist_add">Adicionar</string>
-    <string name="recommended_playlist_added">Adicionada</string>
-    <string name="recommended_list_brazil">Brasil — canais nacionais</string>
-    <string name="recommended_list_brazil_desc">Canais públicos e regionais catalogados para o Brasil.</string>
-    <string name="recommended_list_portuguese">Português — todos os países</string>
-    <string name="recommended_list_portuguese_desc">Canais classificados como transmitidos em português no mundo todo.</string>
-    <string name="recommended_list_rj">Rio de Janeiro</string>
-    <string name="recommended_list_rj_desc">Canais regionais catalogados para o estado do Rio de Janeiro.</string>
-    <string name="recommended_list_sp">São Paulo</string>
-    <string name="recommended_list_sp_desc">Canais regionais catalogados para o estado de São Paulo.</string>
-    <string name="recommended_list_mg">Minas Gerais</string>
-    <string name="recommended_list_mg_desc">Canais regionais catalogados para o estado de Minas Gerais.</string>
+    <string name="recommended_playlists_title" translatable="false">Listas públicas recomendadas</string>
+    <string name="recommended_playlists_desc" translatable="false">Escolha uma lista para adicioná-la como fonte M3U. As transmissões são reunidas pela comunidade; disponibilidade e direitos de distribuição dependem de cada emissora.</string>
+    <string name="recommended_playlist_add" translatable="false">Adicionar</string>
+    <string name="recommended_playlist_added" translatable="false">Adicionada</string>
+    <string name="recommended_list_brazil" translatable="false">Brasil — canais nacionais</string>
+    <string name="recommended_list_brazil_desc" translatable="false">Canais públicos e regionais catalogados para o Brasil.</string>
+    <string name="recommended_list_portuguese" translatable="false">Português — todos os países</string>
+    <string name="recommended_list_portuguese_desc" translatable="false">Canais classificados como transmitidos em português no mundo todo.</string>
+    <string name="recommended_list_rj" translatable="false">Rio de Janeiro</string>
+    <string name="recommended_list_rj_desc" translatable="false">Canais regionais catalogados para o estado do Rio de Janeiro.</string>
+    <string name="recommended_list_sp" translatable="false">São Paulo</string>
+    <string name="recommended_list_sp_desc" translatable="false">Canais regionais catalogados para o estado de São Paulo.</string>
+    <string name="recommended_list_mg" translatable="false">Minas Gerais</string>
+    <string name="recommended_list_mg_desc" translatable="false">Canais regionais catalogados para o estado de Minas Gerais.</string>
     
 </resources>
