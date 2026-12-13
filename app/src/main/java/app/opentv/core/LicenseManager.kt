@@ -104,34 +104,44 @@ object LicenseManager {
             val code = submittedCode.trim()
             if (!code.matches(Regex("[0-9]{6}"))) return@withContext false
 
-            runCatching {
-                val body = JSONObject().put("code", code).toString()
-                    .toRequestBody("application/json; charset=utf-8".toMediaType())
-                val request = Request.Builder()
-                    .url(VALIDATE_URL)
-                    .header("Accept", "application/json")
-                    .post(body)
-                    .build()
+            val requestBody = JSONObject().put("code", code).toString()
+                .toRequestBody("application/json; charset=utf-8".toMediaType())
+            val request = Request.Builder()
+                .url(VALIDATE_URL)
+                .header("Accept", "application/json")
+                .post(requestBody)
+                .build()
 
+            val verified = try {
                 httpClient.newCall(request).execute().use { response ->
-                    if (!response.isSuccessful) return@withContext false
-                    val responseText = response.body?.string() ?: return@withContext false
-                    val token = JSONObject(responseText).optString("token", "")
-                    val license = verifyToken(token) ?: return@withContext false
-
-                    val now = System.currentTimeMillis()
-                    context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-                        .edit()
-                        .putBoolean(KEY_ACTIVATED, true)
-                        .putString(KEY_TYPE, license.type)
-                        .putLong(KEY_EXPIRES, license.expiresAtMillis)
-                        .putString(KEY_ID, license.id)
-                        .putString(KEY_TOKEN, token)
-                        .putLong(KEY_LAST_SEEN, now)
-                        .apply()
-                    true
+                    if (!response.isSuccessful) {
+                        null
+                    } else {
+                        val responseText = response.body?.string()
+                        val token = if (responseText.isNullOrBlank()) {
+                            ""
+                        } else {
+                            JSONObject(responseText).optString("token", "")
+                        }
+                        verifyToken(token)?.let { license -> token to license }
+                    }
                 }
-            }.getOrDefault(false)
+            } catch (_: Exception) {
+                null
+            } ?: return@withContext false
+
+            val (token, license) = verified
+            val now = System.currentTimeMillis()
+            context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+                .edit()
+                .putBoolean(KEY_ACTIVATED, true)
+                .putString(KEY_TYPE, license.type)
+                .putLong(KEY_EXPIRES, license.expiresAtMillis)
+                .putString(KEY_ID, license.id)
+                .putString(KEY_TOKEN, token)
+                .putLong(KEY_LAST_SEEN, now)
+                .apply()
+            true
         }
 
     private fun clearActivation(prefs: android.content.SharedPreferences) {
