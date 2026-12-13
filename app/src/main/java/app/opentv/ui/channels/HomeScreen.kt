@@ -40,6 +40,8 @@ import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.outlined.StarOutline
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Card
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
@@ -161,6 +163,7 @@ fun HomeScreen(
     // Tri-state: null = still checking the catalogue, true = channels on disk, false = confirmed
     // empty. Drives the choice between the loading spinner and a recoverable error below.
     val channelsPresent by viewModel.channelsPresent.collectAsState()
+    val guideReady by viewModel.guideReady.collectAsState()
 
     // The highlight is where the d-pad is in the grid. The preview stream is selected separately:
     // by default it remains on the last full-screen channel, with focus-following available as a
@@ -646,6 +649,24 @@ fun HomeScreen(
                     onCategory = viewModel::selectCategory,
                 )
             }
+            Card(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
+            ) {
+                Column(Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 12.dp)) {
+                    Text(
+                        stringResource(R.string.home_promo_title),
+                        style = MaterialTheme.typography.titleLarge,
+                        fontWeight = FontWeight.Bold,
+                    )
+                    Spacer(Modifier.height(4.dp))
+                    Text(
+                        stringResource(R.string.home_promo_subtitle),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
+
             if (rows.isEmpty()) {
                 when {
                     favouritesOnly -> NoFavouritesState()
@@ -654,7 +675,8 @@ fun HomeScreen(
                     // large provider takes a while, and showing "No channels" during it reads as
                     // failure — which is how someone concludes an app is broken thirty seconds
                     // after installing it.
-                    isSyncing || channelsPresent == null || channelsPresent == true -> LoadingState(isSyncing)
+                    isSyncing || channelsPresent == null || (channelsPresent == true && !guideReady) -> LoadingState(isSyncing)
+                    channelsPresent == true -> FilteredEmptyState(onShowAll = { viewModel.selectSource(null) })
                     // Nothing is syncing and the catalogue is confirmed empty. With a provider
                     // configured, the last load failed or returned nothing — surface a clear error
                     // with Retry and a way back to setup instead of spinning forever.
@@ -1552,6 +1574,33 @@ private fun NoFavouritesState() {
  * syncing — i.e. the last catalogue load failed or came back empty. Replaces the endless
  * "Loading your channels" spinner with something the user can act on.
  */
+@Composable
+private fun FilteredEmptyState(onShowAll: () -> Unit) {
+    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            modifier = Modifier.widthIn(max = 460.dp).padding(24.dp),
+        ) {
+            Text(
+                stringResource(R.string.channels_filter_empty_title),
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.SemiBold,
+            )
+            Spacer(Modifier.height(8.dp))
+            Text(
+                stringResource(R.string.channels_filter_empty_body),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center,
+            )
+            Spacer(Modifier.height(16.dp))
+            OutlinedButton(onClick = onShowAll) {
+                Text(stringResource(R.string.channels_filter_show_all))
+            }
+        }
+    }
+}
+
 @Composable
 private fun ChannelsErrorState(onRetry: () -> Unit, onEditProvider: () -> Unit, allSwitchedOff: Boolean = false) {
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
