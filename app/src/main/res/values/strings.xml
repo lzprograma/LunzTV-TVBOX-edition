@@ -950,4 +950,6 @@
     <string name="channels_filter_empty_title" translatable="false">No channels in this selection</string>
     <string name="channels_filter_empty_body" translatable="false">Channels are saved, but this provider or category filter has no visible results. Switch back to all channels to browse the full catalogue.</string>
     <string name="channels_filter_show_all" translatable="false">Show all channels</string>
+    <string name="official_source_band_name" translatable="false">Band — Live</string>
+    <string name="official_source_band_desc" translatable="false">Official broadcaster live page; available stations and programmes vary by region.</string>
 </resources>
