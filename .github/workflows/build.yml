@@ -33,14 +33,14 @@ jobs:
       - name: Unit tests
         run: ./gradlew test --stacktrace
 
-      - name: Assemble debug APK
-        run: ./gradlew assembleGithubDebug assemblePlayDebug --stacktrace
+      - name: Assemble release APK (original applicationId)
+        run: ./gradlew assembleGithubRelease --stacktrace
 
-      - name: Upload debug APK
+      - name: Upload release APK
         uses: actions/upload-artifact@v4
         with:
-          name: lunztv-universal-debug-apk
-          path: app/build/outputs/apk/github/debug/*.apk
+          name: lunztv-universal-release-apk
+          path: app/build/outputs/apk/github/release/*.apk
           if-no-files-found: error
 
       - name: Upload test reports
