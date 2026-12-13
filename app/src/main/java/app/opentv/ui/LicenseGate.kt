@@ -69,7 +69,7 @@ fun LicenseGate(content: @Composable () -> Unit) {
         OutlinedTextField(
             value = code,
             onValueChange = { next ->
-                if (next.length <= 4 && next.all(Char::isDigit)) {
+                if (next.length <= 6 && next.all(Char::isDigit)) {
                     code = next
                     invalid = false
                 }
@@ -86,7 +86,7 @@ fun LicenseGate(content: @Composable () -> Unit) {
                 if (LicenseManager.activate(context, code)) activated = true
                 else invalid = true
             },
-            enabled = code.length == 4,
+            enabled = code.length == 6,
         ) {
             Text(stringResource(R.string.license_activate))
         }
@@ -98,11 +98,5 @@ fun LicenseGate(content: @Composable () -> Unit) {
                 style = MaterialTheme.typography.bodyMedium,
             )
         }
-        Spacer(Modifier.height(18.dp))
-        Text(
-            stringResource(R.string.license_support_note),
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            style = MaterialTheme.typography.bodySmall,
-        )
     }
 }
