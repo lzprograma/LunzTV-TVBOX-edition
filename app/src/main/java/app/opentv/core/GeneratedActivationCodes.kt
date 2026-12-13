@@ -5,6 +5,6 @@ package app.opentv.core
 
 internal object GeneratedActivationCodes {
     val codes: Set<String> = setOf(
-        // Generated six-digit codes are inserted here.
+        "524033",
     )
 }
