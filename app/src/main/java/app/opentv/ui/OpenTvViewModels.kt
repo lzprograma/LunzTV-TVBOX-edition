@@ -545,6 +545,9 @@ class ChannelsViewModel(app: Application) : AndroidViewModel(app) {
     @Volatile
     private var guideBuilt = false
 
+    private val _guideReady = MutableStateFlow(false)
+    val guideReady: StateFlow<Boolean> = _guideReady.asStateFlow()
+
     /**
      * The guide's rows for whatever's selected.
      *
@@ -622,7 +625,15 @@ class ChannelsViewModel(app: Application) : AndroidViewModel(app) {
             .flowOn(Dispatchers.Default)
             // Once the first guide is on screen, clear the start-up bar — and never show it for a
             // plain category switch again.
-            .onEach { if (!guideBuilt && !startupPending.value) { guideBuilt = true; StatusBus.set(null) } }
+            .onEach {
+                if (!startupPending.value) {
+                    if (!guideBuilt) {
+                        guideBuilt = true
+                        StatusBus.set(null)
+                    }
+                    _guideReady.value = true
+                }
+            }
             // The last rows are kept while the guide is off screen (full-screen TV, a detail page),
             // so coming back shows the guide at once and focus can land on the channel just watched.
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
