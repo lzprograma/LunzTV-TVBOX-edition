@@ -23,13 +23,16 @@ Single module, single Gradle build. A multi-module setup would build faster in C
 a team of ten would do. This is not a team of ten; it is a project whose survival depends on a
 stranger with a broken channel being able to find the relevant code in under five minutes.
 
-## No backend. At all.
+## No media backend; licensing is the narrow exception.
 
-OpenTV has no server. There is no account, no login, no cloud sync, no web dashboard for
-editing your channel list from a browser.
+LunzTV has no server in the media path. There is no account, provider login, cloud sync, or web
+dashboard for editing a channel list from a browser. The fork does use a small HTTPS licensing API
+for the first activation only: the Termux issuer reserves unique six-digit codes, and the app
+caches an ECDSA/SHA-256 signed entitlement that it can verify offline for 30 days. Provider
+credentials and streams never pass through that licensing service.
 
-This is the single most important architectural decision in the project, and it is worth being
-explicit about why, because a web dashboard is a genuinely nice feature and users ask for it.
+This distinction matters: the licensing endpoint is a narrow activation check, not a streaming
+proxy or a service that handles viewing data.
 
 **A cloud dashboard has to be paid for every month, forever, per user.** An app funded by a
 one-off payment or by donations cannot carry that. Every player that has tried has arrived at
