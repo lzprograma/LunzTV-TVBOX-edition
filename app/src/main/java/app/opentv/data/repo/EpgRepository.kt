@@ -16,6 +16,7 @@ import app.opentv.data.model.EpgChannelAlias
 import app.opentv.data.model.EpgFeed
 import app.opentv.data.model.Programme
 import app.opentv.data.model.Source
+import app.opentv.data.model.SourceKind
 import app.opentv.data.parser.ChannelNameNormalizer
 import app.opentv.data.parser.XmltvParser
 import app.opentv.data.remote.XtreamApi
@@ -197,7 +198,25 @@ class EpgRepository(
      */
     suspend fun ensureFeeds() {
         for (source in sourceDao.enabled()) {
-            if (feedDao.forProvider(source.id) == null) {
+            val existing = feedDao.forProvider(source.id)
+            // Only Xtream panels have a conventional /xmltv.php endpoint. M3U and Stalker
+            // sources can provide a guide only when the user or playlist supplied an explicit
+            // XMLTV URL. Creating a synthetic provider feed for a plain M3U points at the
+            // playlist host's /xmltv.php path; several such sources then make the first guide
+            // sync wait on a series of guaranteed, pointless network requests.
+            val hasProviderGuide = source.kind == SourceKind.XTREAM || !source.epgUrl.isNullOrBlank()
+            if (!hasProviderGuide) {
+                // Clean up provider-guide rows created by older versions for M3U/Stalker
+                // sources without an XMLTV URL. If a URL is added later, a fresh feed will be
+                // created and synced normally.
+                existing?.let { stale ->
+                    programmeDao.deleteForFeed(stale.id)
+                    aliasDao.deleteForFeed(stale.id)
+                    feedDao.delete(stale.id)
+                }
+                continue
+            }
+            if (existing == null) {
                 feedDao.insert(
                     EpgFeed(
                         name = "${source.name} (provider guide)",
