@@ -25,7 +25,7 @@ import java.util.concurrent.TimeUnit
 object LicenseManager {
     // SubjectPublicKeyInfo DER, ECDSA P-256. The matching private key stays in Termux.
     private const val PUBLIC_KEY_DER_BASE64 =
-        "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEW6Vr0eyMCN7qZc+gs1lasJzA2EjVUvlVSl11J+Vf7ykur2efdJk53mDu7AMKPY80hUkkJ1D4Z6nx+rSP/2s32w=="
+        "MFkwEwYHKoZIzj0DAQcDQgAE9o6jEbyx25H56nUqAl9++lmGoeUjG7pwPbT7RxkaBOWvgYEQcaLlJzFxB/Bn1YrQUdbHzqXTBlj/yAMRPAYIgw=="
 
     private const val VALIDATE_URL = "https://lunztv-license-api.vercel.app/api/validate"
     private const val PREFS_NAME = "lunztv_license"
