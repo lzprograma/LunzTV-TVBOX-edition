@@ -19,23 +19,39 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import app.opentv.R
 import app.opentv.core.LicenseManager
 
 @Composable
 fun LicenseGate(content: @Composable () -> Unit) {
     val context = LocalContext.current
+    val scope = rememberCoroutineScope()
     var activated by remember { mutableStateOf(LicenseManager.isActivated(context)) }
+    var validating by remember { mutableStateOf(false) }
+
+    // Re-check while the app remains open, so an expired monthly license locks promptly.
+    LaunchedEffect(activated) {
+        while (activated) {
+            delay(30_000L)
+            activated = LicenseManager.isActivated(context)
+        }
+    }
+
     if (activated) {
         content()
         return
@@ -69,27 +85,35 @@ fun LicenseGate(content: @Composable () -> Unit) {
         OutlinedTextField(
             value = code,
             onValueChange = { next ->
-                if (next.length <= 4096) {
+                if (next.length <= 6 && next.all(Char::isDigit)) {
                     code = next
                     invalid = false
                 }
             },
             label = { Text(stringResource(R.string.license_code_label)) },
-            singleLine = false,
-            minLines = 2,
-            maxLines = 4,
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Ascii),
-            modifier = Modifier.widthIn(max = 560.dp).fillMaxWidth(),
+            singleLine = true,
+            visualTransformation = PasswordVisualTransformation(),
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
+            modifier = Modifier.widthIn(max = 360.dp).fillMaxWidth(),
         )
         Spacer(Modifier.height(16.dp))
         Button(
             onClick = {
-                if (LicenseManager.activate(context, code)) activated = true
-                else invalid = true
+                scope.launch {
+                    validating = true
+                    invalid = false
+                    val success = LicenseManager.activate(context, code)
+                    activated = success
+                    invalid = !success
+                    validating = false
+                }
             },
-            enabled = code.isNotBlank(),
+            enabled = code.length == 6 && !validating,
         ) {
-            Text(stringResource(R.string.license_activate))
+            Text(
+                if (validating) stringResource(R.string.license_checking)
+                else stringResource(R.string.license_activate),
+            )
         }
         if (invalid) {
             Spacer(Modifier.height(12.dp))
