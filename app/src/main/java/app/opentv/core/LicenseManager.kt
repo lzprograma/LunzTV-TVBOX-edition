@@ -83,7 +83,11 @@ object LicenseManager {
         }
 
         // Backward compatibility for signed licenses activated by the previous app version.
-        val type = prefs.getString(KEY_TYPE, null) ?: return true
+        val type = prefs.getString(KEY_TYPE, null)
+        if (type == null) {
+            clearActivation(prefs)
+            return false
+        }
         val expires = prefs.getLong(KEY_EXPIRES, 0L)
         val valid = when (type) {
             "PERMANENT" -> expires == 0L
