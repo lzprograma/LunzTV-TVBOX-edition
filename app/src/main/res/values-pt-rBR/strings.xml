@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">OpenTV</string>
+    <string name="app_name">LunzTV</string>
 
     <!-- ============================ Common / reused ============================ -->
     <string name="common_done">Concluído</string>
@@ -20,7 +20,7 @@
     <string name="dl_status_failed">Falha: %1$s</string>
     <string name="dl_channel_name">Downloads</string>
     <string name="dl_channel_desc">Mostra o progresso durante o download de um filme ou série.</string>
-    <string name="dl_notification_title">OpenTV — baixando</string>
+    <string name="dl_notification_title">LunzTV — baixando</string>
     <string name="vod_download">Baixar</string>
     <string name="vod_downloading_pct">Baixando %1$d%%</string>
     <string name="vod_download_queued">Na fila…</string>
@@ -73,7 +73,7 @@
     <string name="common_stop">Parar</string>
     <string name="common_delete">Excluir</string>
     <string name="common_selected">Selecionado</string>
-    <string name="exit_title">Sair do OpenTV?</string>
+    <string name="exit_title">Sair do LunzTV?</string>
     <string name="exit_body">Você voltará à tela inicial da sua TV.</string>
     <string name="exit_confirm">Sair</string>
     <string name="exit_cancel">Permanecer</string>
@@ -123,7 +123,7 @@
     <string name="guide_open_external">Abrir em player externo</string>
     <string name="guide_play_channel_with">Reproduzir canal com</string>
     <string name="guide_no_external_player">Nenhum player externo instalado</string>
-    <string name="guide_watch_in_app">Assistir no OpenTV</string>
+    <string name="guide_watch_in_app">Assistir no LunzTV</string>
     <string name="guide_add_favourite">Adicionar aos favoritos</string>
     <string name="guide_remove_favourite">Remover dos favoritos</string>
     <string name="guide_favourite_added">“%1$s” adicionado aos favoritos</string>
@@ -189,7 +189,7 @@
     <string name="rec_notification_one">Gravando 1 programa</string>
     <string name="rec_notification_many">Gravando %1$d programas</string>
     <string name="rec_channel_name">Gravação</string>
-    <string name="rec_channel_desc">Exibida enquanto o OpenTV está gravando</string>
+    <string name="rec_channel_desc">Exibida enquanto o LunzTV está gravando</string>
     <string name="rec_error_nothing">Nada foi gravado</string>
     <string name="rec_error_unsupported">Esta transmissão está em um formato que não permite gravação</string>
     <string name="rec_error_interrupted">A gravação foi interrompida antes que qualquer conteúdo fosse salvo</string>
@@ -198,7 +198,7 @@
     <string name="rec_error_usb_no_folder">Nenhuma pasta USB selecionada. Abra as configurações de gravação e selecione uma pasta na sua unidade.</string>
     <string name="rec_error_usb_unavailable">Unidade USB indisponível. Reconecte a unidade e selecione novamente a pasta nas configurações de gravação.</string>
     <string name="rec_background_prompt_title">Continuar gravando ao sair?</string>
-    <string name="rec_background_prompt_body">O Android pode interromper esta gravação quando a tela entrar em repouso ou você sair do OpenTV. Permita que o OpenTV ignore a otimização de bateria para manter as gravações em andamento, mesmo no modo de espera — como em um receptor de TV.</string>
+    <string name="rec_background_prompt_body">O Android pode interromper esta gravação quando a tela entrar em repouso ou você sair do LunzTV. Permita que o LunzTV ignore a otimização de bateria para manter as gravações em andamento, mesmo no modo de espera — como em um receptor de TV.</string>
     <string name="rec_background_prompt_allow">Permitir</string>
     <string name="rec_background_prompt_not_now">Agora não</string>
 
@@ -213,7 +213,7 @@
     <string name="player_no_rewind">Não é possível retroceder esta transmissão — o conteúdo anterior pode estar disponível no menu do canal</string>
     <string name="player_subtitles">Legendas</string>
     <string name="player_audio">Áudio</string>
-    <string name="player_error_unsupported_container">O OpenTV não reconhece o formato desta transmissão. Tente abrir o canal em um player externo como o VLC.</string>
+    <string name="player_error_unsupported_container">O LunzTV não reconhece o formato desta transmissão. Tente abrir o canal em um player externo como o VLC.</string>
     <string name="player_quality">Qualidade</string>
     <string name="player_aspect">Proporção</string>
     <string name="player_record">Gravar</string>
@@ -248,7 +248,7 @@
     <string name="settings_providers_subtitle">Adicionar, remover e testar novamente suas fontes de IPTV</string>
     <string name="settings_addons_title">Add-ons (Stremio)</string>
     <string name="settings_addons_subtitle">Reproduza conteúdo dos add-ons do Stremio que você configurar</string>
-    <string name="addons_note">Adicione um add-on do Stremio colando a URL do seu manifesto. O OpenTV não inclui nenhum add-on — você adiciona os seus. Se o add-on utilizar um serviço debrid, configure sua chave debrid no próprio site do add-on e cole a URL personalizada fornecida por ele. Sua chave permanece lá, nunca no OpenTV.</string>
+    <string name="addons_note">Adicione um add-on do Stremio colando a URL do seu manifesto. O LunzTV não inclui nenhum add-on — você adiciona os seus. Se o add-on utilizar um serviço debrid, configure sua chave debrid no próprio site do add-on e cole a URL personalizada fornecida por ele. Sua chave permanece lá, nunca no LunzTV.</string>
     <string name="addons_url_label">URL do manifesto do add-on</string>
     <string name="addons_add">Adicionar</string>
     <string name="addons_checking">Verificando…</string>
@@ -341,7 +341,7 @@
     <string name="settings_subtitles_subtitle">Configuração padrão para novos canais. Durante a reprodução, o botão Legendas do player permite selecionar uma faixa específica ou desativá-las.</string>
     <string name="settings_resume_title">Retomar o último canal ao iniciar</string>
     <string name="settings_external_player_title">Reproduzir canais em um player externo</string>
-    <string name="settings_external_player_subtitle">Ao selecionar um canal ao vivo, ele será aberto no seu aplicativo de vídeo padrão (VLC, MX Player…) em vez do player integrado. Mantenha um canal pressionado para selecionar “Assistir no OpenTV”.</string>
+    <string name="settings_external_player_subtitle">Ao selecionar um canal ao vivo, ele será aberto no seu aplicativo de vídeo padrão (VLC, MX Player…) em vez do player integrado. Mantenha um canal pressionado para selecionar “Assistir no LunzTV”.</string>
     <string name="settings_start_favourites_title">Abrir TV ao vivo nos favoritos</string>
     <string name="settings_start_favourites_subtitle">Inicia na lista de favoritos em vez da primeira categoria. Quando o aplicativo abre diretamente em um canal favorito, a lista de canais do player também exibe seus favoritos.</string>
     <string name="settings_resume_subtitle">Abre o aplicativo diretamente no último canal assistido, em vez do guia. Pressione Voltar para acessar o guia.</string>
@@ -423,7 +423,7 @@
     <string name="recset_usb_change">Alterar pasta</string>
     <string name="recset_usb_saving_to">Salvando em: %1$s</string>
     <string name="recset_usb_none">Nenhuma pasta selecionada</string>
-    <string name="recset_usb_hint">Conecte uma unidade USB ou um dispositivo de armazenamento externo formatado em exFAT ou FAT32 e selecione uma pasta. As gravações são salvas diretamente nessa pasta e podem ser reproduzidas e excluídas pelo OpenTV.</string>
+    <string name="recset_usb_hint">Conecte uma unidade USB ou um dispositivo de armazenamento externo formatado em exFAT ou FAT32 e selecione uma pasta. As gravações são salvas diretamente nessa pasta e podem ser reproduzidas e excluídas pelo LunzTV.</string>
     <string name="recset_usb_need_folder">Selecione uma pasta antes de salvar na unidade USB.</string>
     <string name="recset_usb_no_picker">Nenhum seletor de pastas disponível neste dispositivo.</string>
     <string name="recset_nas_connection">Conexão NAS</string>
@@ -460,11 +460,11 @@
     <string name="recset_background_allowed">Permitida</string>
     <string name="recset_background_not_allowed">Não permitida</string>
     <string name="recset_background_fix">Corrigir</string>
-    <string name="recset_background_desc">O Android pode interromper as gravações quando o dispositivo entrar em repouso ou você sair do OpenTV, a menos que o OpenTV tenha permissão para ignorar a otimização de bateria. Essa permissão mantém as gravações em andamento mesmo no modo de espera, como em um receptor de TV.</string>
+    <string name="recset_background_desc">O Android pode interromper as gravações quando o dispositivo entrar em repouso ou você sair do LunzTV, a menos que o LunzTV tenha permissão para ignorar a otimização de bateria. Essa permissão mantém as gravações em andamento mesmo no modo de espera, como em um receptor de TV.</string>
     <string name="recset_background_no_switch">Nada a configurar neste dispositivo</string>
-    <string name="recset_background_no_switch_desc">Este dispositivo não possui uma opção de otimização de bateria para aplicativos. O OpenTV mantém a gravação em andamento mesmo quando você sai do aplicativo. Se o dispositivo desligar completamente no modo de espera, as gravações serão interrompidas até que ele volte a funcionar.</string>
+    <string name="recset_background_no_switch_desc">Este dispositivo não possui uma opção de otimização de bateria para aplicativos. O LunzTV mantém a gravação em andamento mesmo quando você sai do aplicativo. Se o dispositivo desligar completamente no modo de espera, as gravações serão interrompidas até que ele volte a funcionar.</string>
     <string name="recset_background_on_title">Gravação em segundo plano ativada</string>
-    <string name="recset_background_on_desc">As gravações continuarão quando você sair do OpenTV ou a TV entrar em repouso.</string>
+    <string name="recset_background_on_desc">As gravações continuarão quando você sair do LunzTV ou a TV entrar em repouso.</string>
     <string name="recset_background_toast">Gravação em segundo plano ativada — as gravações continuarão em segundo plano.</string>
 
     <!-- ============================ TV guide (EPG) settings ============================ -->
@@ -480,7 +480,7 @@
     <string name="epg_suggestion_accept">Ativar</string>
     <string name="epg_suggestion_dismiss">Agora não</string>
     <!-- ============================ Sync watch history ============================ -->
-    <string name="sync_desc">Copie o conteúdo de Continuar assistindo entre dois dispositivos com OpenTV pela sua própria rede Wi-Fi — nada sai da sua casa e nenhuma conta é necessária.</string>
+    <string name="sync_desc">Copie o conteúdo de Continuar assistindo entre dois dispositivos com LunzTV pela sua própria rede Wi-Fi — nada sai da sua casa e nenhuma conta é necessária.</string>
     <string name="sync_share_from_here">Compartilhar deste dispositivo</string>
     <string name="sync_receive">Receber</string>
     <string name="sync_ready_to_share">Pronto para compartilhar</string>
@@ -507,19 +507,19 @@
     <string name="sync_nas_auto">Sincronizar automaticamente ao abrir o aplicativo</string>
 
       <!-- ============================ About ============================ -->
-    <string name="about_title">Sobre o OpenTV</string>
+    <string name="about_title">Sobre o LunzTV</string>
     <string name="about_version">Versão</string>
     <string name="about_update_available">Atualização disponível: %1$s — siga as instruções para instalar.</string>
     <string name="about_up_to_date">Você está utilizando a versão mais recente.</string>
     <string name="about_checking">Verificando…</string>
     <string name="about_check_updates">Verificar atualizações</string>
-    <string name="about_what_is_title">O que é o OpenTV</string>
+    <string name="about_what_is_title">O que é o LunzTV</string>
     <string name="about_tmdb_credit">As imagens e informações de filmes e séries são fornecidas pelo TMDB. Este produto utiliza a API do TMDB, mas não é endossado nem certificado pelo TMDB.</string>
     <string name="about_what_is_body">Um player de IPTV gratuito e de código aberto para Android TV, Fire TV e celulares. É apenas um player — não fornece canais; você conecta o serviço que já assina. Nenhuma informação inserida sai do seu dispositivo, exceto para comunicação com seu próprio provedor.</string>
     <string name="about_built_open_title">Desenvolvimento aberto</string>
-    <string name="about_built_open_body">O OpenTV é desenvolvido de forma aberta, com a inteligência artificial realizando grande parte da programação sob orientação humana — isso é declarado claramente, sem esconder nada. Por ser de código aberto, o afastamento de uma única pessoa não pode encerrar o projeto: qualquer pessoa pode ler cada linha do código, compilá-lo e dar continuidade ao desenvolvimento.</string>
+    <string name="about_built_open_body">O LunzTV é desenvolvido de forma aberta, com a inteligência artificial realizando grande parte da programação sob orientação humana — isso é declarado claramente, sem esconder nada. Por ser de código aberto, o afastamento de uma única pessoa não pode encerrar o projeto: qualquer pessoa pode ler cada linha do código, compilá-lo e dar continuidade ao desenvolvimento.</string>
     <string name="about_support_title">Apoie o projeto</string>
-    <string name="about_support_body">O OpenTV é gratuito e sempre será — nenhum recurso é restrito. Se ele é útil para você e deseja contribuir, o GitHub Sponsors ou uma doação avulsa ajudam a manter as atualizações: novos recursos, correções e suporte são desenvolvidos durante o tempo livre à noite. A contribuição é totalmente opcional e sinceramente apreciada.</string>
+    <string name="about_support_body">O LunzTV solicita um código de ativação de quatro dígitos no primeiro uso. A ativação fica salva neste dispositivo. Contribuições são opcionais e ajudam na manutenção do projeto.</string>
     <string name="about_sponsor_github">GitHub Sponsors</string>
     <string name="about_donate_paypal">Doar via PayPal</string>
     <string name="about_scan_to_donate">Escaneie para doar</string>
@@ -536,8 +536,8 @@
     <string name="onboarding_default_provider_name">Meu provedor</string>
     <string name="onboarding_default_playlist_name">Minha playlist</string>
     <string name="onboarding_add_provider_title">Adicione seu provedor</string>
-    <string name="onboarding_add_provider_desc">O OpenTV é um player. Ele não fornece canais — você conecta o serviço que já assina.</string>
-    <string name="onboarding_mode_title">Como você utilizará o OpenTV?</string>
+    <string name="onboarding_add_provider_desc">O LunzTV é um player. Ele não fornece canais — você conecta o serviço que já assina.</string>
+    <string name="onboarding_mode_title">Como você utilizará o LunzTV?</string>
     <string name="onboarding_mode_note">Uma TV é operada pelo controle remoto, enquanto um celular é operado por toque. Escolha a opção adequada ao seu dispositivo. Você poderá alterá-la posteriormente em Configurações.</string>
     <string name="onboarding_xtream_login">Login Xtream Codes</string>
     <string name="onboarding_m3u_url">URL da playlist M3U</string>
@@ -560,7 +560,7 @@
     <string name="onboarding_working">Processando…</string>
     <string name="onboarding_save_load">Salvar e carregar</string>
     <string name="onboarding_use_phone">Utilizar meu celular</string>
-    <string name="onboarding_privacy_note">Os dados do seu provedor são armazenados apenas neste dispositivo. O OpenTV não possui um sistema de contas nem um servidor próprio — nenhuma informação digitada aqui é enviada a outro destino além do seu provedor.</string>
+    <string name="onboarding_privacy_note">Os dados do seu provedor são armazenados apenas neste dispositivo. O LunzTV não possui um sistema de contas nem um servidor próprio — nenhuma informação digitada aqui é enviada a outro destino além do seu provedor.</string>
 
     <!-- ============================ Phone pairing ============================ -->
     <string name="pairing_stopped">Pareamento interrompido</string>
@@ -627,7 +627,7 @@
     <string name="kbd_system_hint">Pressione OK para digitar</string>
     <string name="settings_section_typing">Digitação</string>
     <string name="settings_system_keyboard">Utilizar o teclado da própria TV</string>
-    <string name="settings_system_keyboard_desc">Os campos de busca e de nome abrem o teclado do seu dispositivo em vez do teclado do OpenTV. Selecione esta opção para utilizar outros alfabetos, letras minúsculas ou digitação por voz.</string>
+    <string name="settings_system_keyboard_desc">Os campos de busca e de nome abrem o teclado do seu dispositivo em vez do teclado do LunzTV. Selecione esta opção para utilizar outros alfabetos, letras minúsculas ou digitação por voz.</string>
 
     <!-- ============================ Movies & shows (VOD) ============================ -->
     <string name="vod_loading_movies">Carregando filmes</string>
@@ -915,4 +915,35 @@
     <string name="diag_session_watched">%s assistidos</string>
     <string name="diag_clear">Limpar dados de diagnóstico</string>
     <string name="diag_privacy">Todas as medições e informações são armazenadas exclusivamente neste dispositivo. Nenhum dado é enviado para servidores externos.</string>
+
+    <!-- Prévia do guia -->
+    <string name="settings_preview_channel_title">Canal exibido na prévia do guia</string>
+    <string name="settings_preview_channel_current">Continuar reproduzindo o canal atual</string>
+    <string name="settings_preview_channel_highlighted">Acompanhar o canal em destaque</string>
+    <string name="settings_preview_channel_note">Escolha se a navegação mantém na prévia o canal que você estava assistindo ou muda a prévia conforme você percorre o guia.</string>
+
+    <!-- Ativação do LunzTV -->
+    <string name="license_title">Ativar o LunzTV</string>
+    <string name="license_subtitle">Digite o código de licença de quatro dígitos para desbloquear o aplicativo neste dispositivo.</string>
+    <string name="license_code_label">Código de licença de 4 dígitos</string>
+    <string name="license_activate">Ativar</string>
+    <string name="license_wrong_code">Código inválido. Confira os quatro dígitos e tente novamente.</string>
+    <string name="license_support_note">Entre em contato com o administrador do aplicativo para obter seu código.</string>
+
+    <!-- Playlists públicas recomendadas -->
+    <string name="recommended_playlists_title">Listas públicas recomendadas</string>
+    <string name="recommended_playlists_desc">Escolha uma lista para adicioná-la como fonte M3U. As transmissões são reunidas pela comunidade; disponibilidade e direitos de distribuição dependem de cada emissora.</string>
+    <string name="recommended_playlist_add">Adicionar</string>
+    <string name="recommended_playlist_added">Adicionada</string>
+    <string name="recommended_list_brazil">Brasil — canais nacionais</string>
+    <string name="recommended_list_brazil_desc">Canais públicos e regionais catalogados para o Brasil.</string>
+    <string name="recommended_list_portuguese">Português — todos os países</string>
+    <string name="recommended_list_portuguese_desc">Canais classificados como transmitidos em português no mundo todo.</string>
+    <string name="recommended_list_rj">Rio de Janeiro</string>
+    <string name="recommended_list_rj_desc">Canais regionais catalogados para o estado do Rio de Janeiro.</string>
+    <string name="recommended_list_sp">São Paulo</string>
+    <string name="recommended_list_sp_desc">Canais regionais catalogados para o estado de São Paulo.</string>
+    <string name="recommended_list_mg">Minas Gerais</string>
+    <string name="recommended_list_mg_desc">Canais regionais catalogados para o estado de Minas Gerais.</string>
+    
 </resources>
