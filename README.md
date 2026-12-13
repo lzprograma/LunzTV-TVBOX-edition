@@ -2,7 +2,7 @@
 
 **Um fork do OpenTV para Android TV, TV boxes, Fire TV, celulares e tablets, com interface em português brasileiro.**
 
-No account. No subscription. No server of ours between you and your provider.
+No account. No subscription. No server of ours between you and your provider. A small HTTPS service checks activation codes only; it never handles streams or provider credentials.
 
 [![Build](https://github.com/opentvproject/opentv/actions/workflows/build.yml/badge.svg)](https://github.com/opentvproject/opentv/actions/workflows/build.yml)
 [![Downloads](https://img.shields.io/github/downloads/opentvproject/opentv/total?label=downloads&color=success)](https://github.com/opentvproject/opentv/releases)
@@ -13,7 +13,7 @@ No account. No subscription. No server of ours between you and your provider.
 
 > **Créditos ao OpenTV original:** o código-base deste fork vem do projeto [OpenTV](https://github.com/opentvproject/opentv), mantido sob GPL. As doações nos links abaixo são destinadas ao mantenedor upstream, não ao LunzTV.
 >
-> O LunzTV acrescenta uma ativação local por código de quatro dígitos. Consulte [docs/LUNZTV-LICENSE.md](docs/LUNZTV-LICENSE.md) para conhecer o funcionamento e suas limitações.
+> O LunzTV usa códigos numéricos exclusivos de seis dígitos. A ativação é confirmada online uma vez; o recibo ECDSA/SHA-256 fica no aparelho e é validado offline por 30 dias. Consulte [docs/LUNZTV-LICENSE.md](docs/LUNZTV-LICENSE.md).
 
 ### On iPhone, iPad or Apple TV?
 
@@ -22,7 +22,7 @@ on the App Store. It is a separate app, written from scratch in Swift for Apple'
 it is a one-off paid download: that covers Apple's developer fees and the extra work of building
 and supporting a second app. It is not open source.
 
-**Este repositório distribui o LunzTV**, um fork GPL do OpenTV com interface pt-BR, ativação local de quatro dígitos e cinco fontes M3U públicas recomendadas. O aplicativo original OpenTV continua separado e não é alterado por este fork.
+**Este repositório distribui o LunzTV**, um fork GPL do OpenTV com interface pt-BR, ativação por código numérico de seis dígitos e cinco fontes M3U públicas recomendadas. O aplicativo original OpenTV continua separado e não é alterado por este fork.
 
 ## Why this exists
 
@@ -143,7 +143,7 @@ guessing. If a channel fails on your setup, [open an issue](../../issues/new/cho
 
 ## Supporting the project
 
-O LunzTV exige um código local de ativação de quatro dígitos no primeiro uso. Esta implementação é simples e offline; não oferece emissão ou revogação remota de licenças. Ela não substitui um serviço comercial de licenciamento.
+O LunzTV exige um código de ativação numérico de seis dígitos. O emissor no Termux reserva códigos únicos na API; depois da primeira validação online, o app usa o recibo ECDSA/SHA-256 em modo offline por 30 dias.
 
 If it saves you money or annoyance and you want to say thanks, you can sponsor the project via
 [GitHub Sponsors](https://github.com/sponsors/legionnaireneyland) or
