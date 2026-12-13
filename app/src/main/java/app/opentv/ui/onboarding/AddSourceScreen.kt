@@ -171,6 +171,23 @@ fun AddSourceScreen(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
 
+            if (editingSourceId == null) {
+                Spacer(Modifier.height(20.dp))
+                RecommendedPlaylistsSection(
+                    sources = ui.sources,
+                    isBusy = ui.testing || ui.syncing,
+                    onAdd = { playlist ->
+                        viewModel.saveAndSync(
+                            Source(
+                                name = context.getString(playlist.nameRes),
+                                kind = SourceKind.M3U,
+                                url = playlist.url,
+                            ),
+                        ) { ok -> if (ok) onFinished() }
+                    },
+                )
+            }
+
             Spacer(Modifier.height(24.dp))
 
             // The mode, asked once and up front — it decides how the whole app behaves, so it
@@ -402,5 +419,98 @@ private fun PasteButton(onPaste: (String) -> Unit) {
         },
     ) {
         Icon(Icons.Filled.ContentPaste, contentDescription = stringResource(R.string.kbd_paste))
+    }
+}
+
+
+private data class RecommendedPlaylist(
+    val nameRes: Int,
+    val descriptionRes: Int,
+    val url: String,
+)
+
+private val RECOMMENDED_PLAYLISTS = listOf(
+    RecommendedPlaylist(
+        R.string.recommended_list_brazil,
+        R.string.recommended_list_brazil_desc,
+        "https://iptv-org.github.io/iptv/countries/br.m3u",
+    ),
+    RecommendedPlaylist(
+        R.string.recommended_list_portuguese,
+        R.string.recommended_list_portuguese_desc,
+        "https://iptv-org.github.io/iptv/languages/por.m3u",
+    ),
+    RecommendedPlaylist(
+        R.string.recommended_list_rj,
+        R.string.recommended_list_rj_desc,
+        "https://iptv-org.github.io/iptv/subdivisions/br-rj.m3u",
+    ),
+    RecommendedPlaylist(
+        R.string.recommended_list_sp,
+        R.string.recommended_list_sp_desc,
+        "https://iptv-org.github.io/iptv/subdivisions/br-sp.m3u",
+    ),
+    RecommendedPlaylist(
+        R.string.recommended_list_mg,
+        R.string.recommended_list_mg_desc,
+        "https://iptv-org.github.io/iptv/subdivisions/br-mg.m3u",
+    ),
+)
+
+@Composable
+private fun RecommendedPlaylistsSection(
+    sources: List<Source>,
+    isBusy: Boolean,
+    onAdd: (RecommendedPlaylist) -> Unit,
+) {
+    Column(
+        Modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        Text(
+            stringResource(R.string.recommended_playlists_title),
+            style = MaterialTheme.typography.titleLarge,
+        )
+        Text(
+            stringResource(R.string.recommended_playlists_desc),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        RECOMMENDED_PLAYLISTS.forEach { playlist ->
+            val added = sources.any {
+                it.kind == SourceKind.M3U &&
+                    it.url.trimEnd('/') == playlist.url.trimEnd('/')
+            }
+            Card(Modifier.fillMaxWidth()) {
+                Row(
+                    Modifier.fillMaxWidth().padding(12.dp),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Column(Modifier.weight(1f)) {
+                        Text(
+                            stringResource(playlist.nameRes),
+                            style = MaterialTheme.typography.titleMedium,
+                        )
+                        Text(
+                            stringResource(playlist.descriptionRes),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    OutlinedButton(
+                        onClick = { onAdd(playlist) },
+                        enabled = !isBusy && !added,
+                    ) {
+                        Text(
+                            stringResource(
+                                if (added) R.string.recommended_playlist_added
+                                else R.string.recommended_playlist_add,
+                            ),
+                        )
+                    }
+                }
+            }
+        }
     }
 }

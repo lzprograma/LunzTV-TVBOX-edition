@@ -1,6 +1,6 @@
-# OpenTV
+# LunzTV — TVBOX Edition
 
-**A free, open-source IPTV player for Android TV, Fire TV, phones and tablets.**
+**Um fork do OpenTV para Android TV, TV boxes, Fire TV, celulares e tablets, com interface em português brasileiro.**
 
 No account. No subscription. No server of ours between you and your provider.
 
@@ -11,10 +11,9 @@ No account. No subscription. No server of ours between you and your provider.
 
 ---
 
-> **Support OpenTV** — it's free and always will be. If it saved you from a dead "lifetime"
-> app, you can chip in via **[GitHub Sponsors](https://github.com/sponsors/legionnaireneyland)**
-> or **[PayPal](https://www.paypal.com/donate/?business=leetobin1982@gmail.com&item_name=Support+OpenTV&no_recurring=0&currency_code=GBP)**.
-> Entirely optional; the app is never paywalled.
+> **Créditos ao OpenTV original:** o código-base deste fork vem do projeto [OpenTV](https://github.com/opentvproject/opentv), mantido sob GPL. As doações nos links abaixo são destinadas ao mantenedor upstream, não ao LunzTV.
+>
+> O LunzTV acrescenta uma ativação local por código de quatro dígitos. Consulte [docs/LUNZTV-LICENSE.md](docs/LUNZTV-LICENSE.md) para conhecer o funcionamento e suas limitações.
 
 ### On iPhone, iPad or Apple TV?
 
@@ -23,8 +22,7 @@ on the App Store. It is a separate app, written from scratch in Swift for Apple'
 it is a one-off paid download: that covers Apple's developer fees and the extra work of building
 and supporting a second app. It is not open source.
 
-**Nothing changes here:** the Android, Android TV and Fire TV app in this repository stays free,
-open source under the GPL, and never paywalled.
+**Este repositório distribui o LunzTV**, um fork GPL do OpenTV com interface pt-BR, ativação local de quatro dígitos e cinco fontes M3U públicas recomendadas. O aplicativo original OpenTV continua separado e não é alterado por este fork.
 
 ## Why this exists
 
@@ -36,11 +34,7 @@ paid is left with an app that no longer works and no way to fix it.
 The people affected are not helpless. They are often technical. What they lack is not skill
 but *access*: the code is closed, so nobody else can pick it up.
 
-OpenTV is the same category of app built so that cannot happen. The source is public and
-GPL-licensed. If the current maintainers vanish tomorrow, anyone can fork it, build it and
-keep it alive. That is the entire point.
-
-**OpenTV is not a fork or a decompilation of any existing app.** It is written from scratch.
+LunzTV mantém a proposta de reprodutor de código aberto do projeto original. Este repositório é um fork do OpenTV, com modificações próprias de marca, idioma, ativação e listas M3U. A licença GPL continua permitindo que o código seja estudado, compilado e modificado.
 
 ## What it does
 
@@ -83,8 +77,7 @@ Open-source through and through — the About screen carries the licence, the li
   [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the reasoning, and note that "sync your
   channel list to *our* servers" is precisely the feature whose hosting bill makes a one-off
   payment unsustainable.
-- **No content.** OpenTV is a player. You bring a service you already pay for. The project has
-  no affiliation with any provider and does not help you find one.
+- **Sem hospedagem de conteúdo.** LunzTV é um reprodutor, não uma emissora. As cinco playlists recomendadas são referências comunitárias do projeto iptv-org; o app não hospeda transmissões. Disponibilidade e direitos de distribuição dependem de cada emissora. Use apenas fontes cujo acesso você esteja autorizado a utilizar.
 
 ## Install
 
@@ -112,8 +105,8 @@ first build running.
 ## Build it yourself
 
 ```bash
-git clone https://github.com/opentvproject/opentv.git
-cd opentv
+git clone https://github.com/lzprograma/LunzTV-TVBOX-edition.git
+cd LunzTV-TVBOX-edition
 ./gradlew assembleDebug
 ```
 
@@ -150,9 +143,7 @@ guessing. If a channel fails on your setup, [open an issue](../../issues/new/cho
 
 ## Supporting the project
 
-OpenTV is free and always will be. There is nothing to buy, no premium tier, and no lifetime
-subscription — the failure mode this project was built in response to is a promise nobody
-could keep, so we are not making one.
+O LunzTV exige um código local de ativação de quatro dígitos no primeiro uso. Esta implementação é simples e offline; não oferece emissão ou revogação remota de licenças. Ela não substitui um serviço comercial de licenciamento.
 
 If it saves you money or annoyance and you want to say thanks, you can sponsor the project via
 [GitHub Sponsors](https://github.com/sponsors/legionnaireneyland) or
@@ -170,6 +161,4 @@ of work the community did for free.
 
 ## Legal
 
-OpenTV is a media player, comparable to VLC. It ships with no channels, no playlists, and no
-links to any. What you point it at, and whether you are entitled to, is between you and your
-provider.
+LunzTV é um reprodutor de mídia. Ele não hospeda canais nem transmissões; oferece cinco endereços M3U comunitários opcionais para facilitar o primeiro uso. O usuário deve verificar a disponibilidade e a autorização de cada fonte.

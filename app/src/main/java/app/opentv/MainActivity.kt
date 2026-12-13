@@ -65,6 +65,7 @@ import app.opentv.core.ServiceLocator
 import app.opentv.core.isTelevisionDevice
 import app.opentv.data.parser.displayTitle
 import app.opentv.ui.MainScreen
+import app.opentv.ui.LicenseGate
 import app.opentv.ui.ProfilesViewModel
 import app.opentv.ui.SourcesViewModel
 import app.opentv.ui.channels.ChannelManagerScreen
@@ -143,7 +144,9 @@ class MainActivity : ComponentActivity() {
                                 Modifier.fillMaxSize()
                             },
                         ) {
-                            OpenTvApp(isTelevision = isTelevision)
+                            LicenseGate {
+                                OpenTvApp(isTelevision = isTelevision)
+                            }
                         }
                     }
                 }

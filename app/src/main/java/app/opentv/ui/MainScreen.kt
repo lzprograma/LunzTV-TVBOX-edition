@@ -235,7 +235,6 @@ fun MainScreen(
     if (isCompactWidth()) {
         Column(Modifier.fillMaxSize().then(searchKeys)) {
             CompactTopBar(
-                title = stringResource(tab.labelRes),
                 activeProfileName = activeProfileName,
                 onOpenSearch = onOpenSearch,
                 onOpenProfiles = onOpenProfiles,
@@ -324,7 +323,6 @@ private fun StatusBar() {
 /** The portrait top bar: which tab you are on, and the three things the rail keeps at its foot. */
 @Composable
 private fun CompactTopBar(
-    title: String,
     activeProfileName: String,
     onOpenSearch: () -> Unit,
     onOpenProfiles: () -> Unit,
@@ -339,12 +337,12 @@ private fun CompactTopBar(
     ) {
         Image(
             painter = painterResource(R.drawable.ic_opentv_logo),
-            contentDescription = "OpenTV",
+            contentDescription = stringResource(R.string.app_name),
             modifier = Modifier.size(28.dp),
         )
         Spacer(Modifier.width(12.dp))
         Text(
-            title,
+            stringResource(R.string.app_name),
             style = MaterialTheme.typography.titleLarge,
             fontWeight = FontWeight.SemiBold,
             maxLines = 1,
@@ -449,13 +447,13 @@ private fun NavRail(
         ) {
             Image(
                 painter = painterResource(R.drawable.ic_opentv_logo),
-                contentDescription = "OpenTV",
+                contentDescription = stringResource(R.string.app_name),
                 modifier = Modifier.size(if (short) 28.dp else 34.dp),
             )
             if (expanded) {
                 Spacer(Modifier.width(12.dp))
                 Text(
-                    "OpenTV",
+                    stringResource(R.string.app_name),
                     style = MaterialTheme.typography.titleLarge,
                     color = MaterialTheme.colorScheme.primary,
                     fontWeight = FontWeight.Bold,
