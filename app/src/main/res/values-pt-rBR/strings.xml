@@ -924,11 +924,12 @@
 
     <!-- Ativação do LunzTV -->
     <string name="license_title" translatable="false">Ativar o LunzTV</string>
-    <string name="license_subtitle" translatable="false">Cole o token de licença assinado pelo utilitário oficial do Termux para ativar este dispositivo.</string>
-    <string name="license_code_label" translatable="false">Código de ativação</string>
+    <string name="license_subtitle" translatable="false">Cole a sua licença para usar este app</string>
+    <string name="license_code_label" translatable="false">Código de 6 dígitos</string>
     <string name="license_activate" translatable="false">Ativar</string>
-    <string name="license_wrong_code" translatable="false">Licença inválida ou expirada. Confira se foi gerada com a chave emissora correspondente ao LunzTV.</string>
-    <string name="license_support_note" translatable="false">Cole o token completo fornecido pelo administrador do LunzTV.</string>
+    <string name="license_checking" translatable="false">Verificando...</string>
+    <string name="license_wrong_code" translatable="false">Código inválido, expirado ou serviço indisponível. Confira os seis dígitos e tente novamente.</string>
+    <string name="license_support_note" translatable="false">A ativação exige internet uma vez. Depois, a licença funciona offline por 30 dias.</string>
 
     <!-- Playlists públicas recomendadas -->
     
