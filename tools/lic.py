@@ -44,7 +44,7 @@ def generate(args) -> str:
     key_path = Path(args.key).expanduser() if args.key else DEFAULT_KEY
     key = load_key(key_path)
 
-    if args.kind == "MENSAL":
+    if args.tipo == "MENSAL":
         if not 1 <= args.days <= 3650:
             raise SystemExit("--dias precisa estar entre 1 e 3650.")
         expires = int((datetime.now(timezone.utc) + timedelta(days=args.days)).timestamp() * 1000)
