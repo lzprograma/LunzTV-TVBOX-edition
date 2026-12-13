@@ -952,4 +952,6 @@
     <string name="channels_filter_empty_title" translatable="false">Nenhum canal nesta seleção</string>
     <string name="channels_filter_empty_body" translatable="false">Há canais salvos, mas o filtro de provedor ou categoria atual não tem resultados visíveis. Volte para todos os canais para consultar o catálogo completo.</string>
     <string name="channels_filter_show_all" translatable="false">Mostrar todos os canais</string>
+    <string name="official_source_band_name" translatable="false">Band — Ao Vivo</string>
+    <string name="official_source_band_desc" translatable="false">Página oficial ao vivo da emissora; canais e programação disponíveis variam por região.</string>
 </resources>
