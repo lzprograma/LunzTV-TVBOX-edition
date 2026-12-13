@@ -8,8 +8,9 @@ O utilitário está em `tools/lic.py`. Coloque `lunz_private.pem` ao lado do scr
 
 ```sh
 pkg update
-pkg install python
-python -m pip install --upgrade pip
+pkg install python python-cryptography
+
+Se o pacote python-cryptography não estiver disponível na versão do repositório:
 python -m pip install cryptography
 ```
 
