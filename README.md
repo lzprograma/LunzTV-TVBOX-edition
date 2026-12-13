@@ -13,7 +13,7 @@ No account. No subscription. No server of ours between you and your provider.
 
 > **Créditos ao OpenTV original:** o código-base deste fork vem do projeto [OpenTV](https://github.com/opentvproject/opentv), mantido sob GPL. As doações nos links abaixo são destinadas ao mantenedor upstream, não ao LunzTV.
 >
-> O LunzTV acrescenta uma ativação local por código de quatro dígitos. Consulte [docs/LUNZTV-LICENSE.md](docs/LUNZTV-LICENSE.md) para conhecer o funcionamento e suas limitações.
+> O LunzTV acrescenta uma ativação local por código de seis dígitos com validade de um mês. Consulte [docs/LUNZTV-LICENSE.md](docs/LUNZTV-LICENSE.md) para conhecer o funcionamento e suas limitações.
 
 ### On iPhone, iPad or Apple TV?
 
@@ -143,7 +143,7 @@ guessing. If a channel fails on your setup, [open an issue](../../issues/new/cho
 
 ## Supporting the project
 
-O LunzTV exige um código local de ativação de quatro dígitos no primeiro uso. Esta implementação é simples e offline; não oferece emissão ou revogação remota de licenças. Ela não substitui um serviço comercial de licenciamento.
+O LunzTV exige um código local de ativação de seis dígitos no primeiro uso. Cada ativação dura um mês-calendário e é verificada offline. O emissor para Termux está em `scripts/generate_licenses.py`; códigos novos precisam ser incluídos em uma nova compilação. A implementação offline não é inviolável e não oferece revogação remota.
 
 If it saves you money or annoyance and you want to say thanks, you can sponsor the project via
 [GitHub Sponsors](https://github.com/sponsors/legionnaireneyland) or
