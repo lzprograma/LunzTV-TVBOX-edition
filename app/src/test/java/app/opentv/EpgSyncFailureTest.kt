@@ -11,6 +11,8 @@ import androidx.test.core.app.ApplicationProvider
 import app.opentv.core.AppSettings
 import app.opentv.data.db.OpenTvDatabase
 import app.opentv.data.model.EpgFeed
+import app.opentv.data.model.Source
+import app.opentv.data.model.SourceKind
 import app.opentv.data.model.Programme
 import app.opentv.data.remote.XtreamApi
 import app.opentv.data.repo.EpgRepository
@@ -100,6 +102,57 @@ class EpgSyncFailureTest {
     private suspend fun feed(): EpgFeed {
         db.epgFeeds().insert(EpgFeed(name = "Lab", url = "http://lab/guide.xml", enabled = true))
         return db.epgFeeds().all().first { it.name == "Lab" }
+    }
+
+    @Test
+    fun `plain M3U sources do not get a synthetic Xtream EPG feed`() = runBlocking<Unit> {
+        val sourceId = db.sources().insert(
+            Source(
+                name = "Brazil M3U",
+                kind = SourceKind.M3U,
+                url = "https://example.invalid/brazil.m3u",
+            ),
+        )
+
+        repo.ensureFeeds()
+
+        assertThat(db.epgFeeds().all().none { it.providerSourceId == sourceId }).isTrue()
+    }
+
+    @Test
+    fun `M3U source with explicit XMLTV URL gets an EPG feed`() = runBlocking<Unit> {
+        val sourceId = db.sources().insert(
+            Source(
+                name = "Brazil M3U with guide",
+                kind = SourceKind.M3U,
+                url = "https://example.invalid/brazil.m3u",
+                epgUrl = "https://example.invalid/guide.xml",
+            ),
+        )
+
+        repo.ensureFeeds()
+
+        val feed = db.epgFeeds().all().firstOrNull { it.providerSourceId == sourceId }
+        assertThat(feed).isNotNull()
+        assertThat(feed!!.enabled).isTrue()
+    }
+
+    @Test
+    fun `stale synthetic M3U guide feed is removed when no XMLTV URL exists`() = runBlocking<Unit> {
+        val sourceId = db.sources().insert(
+            Source(
+                name = "Old Brazil M3U",
+                kind = SourceKind.M3U,
+                url = "https://example.invalid/brazil.m3u",
+            ),
+        )
+        val staleId = db.epgFeeds().insert(
+            EpgFeed(name = "Old Brazil M3U (provider guide)", providerSourceId = sourceId),
+        )
+
+        repo.ensureFeeds()
+
+        assertThat(db.epgFeeds().all().none { it.id == staleId }).isTrue()
     }
 
     @Test
